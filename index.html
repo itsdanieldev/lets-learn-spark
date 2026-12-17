@@ -624,20 +624,79 @@ body{padding-left:var(--sbw)}
 <p>변수, 리스트, 딕셔너리, 함수, 반복문 정도의 Python 지식을 전제로 합니다. pandas와 SQL은 조금 알면 이해가 빠르지만 몰라도 됩니다. SQL은 11장에서, 필요한 pandas 지식은 그때그때 설명합니다. 클러스터나 분산 시스템은 전혀 몰라도 됩니다.</p>
 
 <h3>책의 구성</h3>
-<div class="scroll"><table class="stack"><thead><tr><th>부</th><th>장</th><th>무엇을 배우나</th></tr></thead><tbody>
-<tr><td>시작하기</td><td>실습 환경 준비</td><td>Java와 Python 준비, PySpark와 JupyterLab 설치, 실습 데이터 만들기</td></tr>
-<tr><td>1부. Spark와 만나기</td><td>1~2장</td><td>Spark가 푸는 문제, 드라이버·익스큐터·잡·스테이지·태스크, Spark UI</td></tr>
-<tr><td>2부. RDD로 원리 이해하기</td><td>3~5장</td><td>RDD와 변환·액션, 지연 평가와 DAG, 키-값 RDD와 셔플</td></tr>
-<tr><td>3부. DataFrame 기초</td><td>6~10장</td><td>스키마, 열 다루기, 집계, 조인, CSV·JSON·Parquet 읽고 쓰기</td></tr>
-<tr><td>4부. Spark SQL과 함수</td><td>11~14장</td><td>임시 뷰와 SQL, 윈도 함수, 문자열·날짜·배열 함수, UDF와 pandas UDF</td></tr>
-<tr><td>5부. 성능 이해하기</td><td>15~18장</td><td>파티션과 셔플, 캐시, 실행 계획(Catalyst, AQE), 조인 전략과 데이터 쏠림</td></tr>
-<tr><td>6부. 스트리밍과 머신러닝</td><td>19~20장</td><td>구조적 스트리밍, MLlib 파이프라인</td></tr>
-<tr><td>7부. 실습 프로젝트 · 기초</td><td>21~23장</td><td>웹 로그 분석, 매출 리포트, 영화 평점 분석</td></tr>
-<tr><td>8부. 실습 프로젝트 · 중급</td><td>24~26장</td><td>배치 ETL 파이프라인, 사용자 세션과 퍼널 분석, 데이터 품질 검사기</td></tr>
-<tr><td>9부. 실습 프로젝트 · 상급</td><td>27~30장</td><td>실시간 주문 집계, ALS 영화 추천, 리뷰 감성 분류, 느린 잡 튜닝하기</td></tr>
-<tr><td>10부. 실습 프로젝트 · 파이프라인 구축</td><td>31~33장</td><td>노트북 코드를 패키지·설정·진입점을 갖춘 파이프라인으로 바꾸고, pytest로 변환을 테스트하고, 증분 처리·백필·오케스트레이션까지 운영 가능한 배치 파이프라인을 완성</td></tr>
-<tr><td>부록</td><td>A~C</td><td>용어집, 문법 요약표, 참고 자료</td></tr>
-</tbody></table></div>
+<p><b>시작하기</b></p>
+<ul>
+<li><a href="#setup">실습 환경 준비</a></li>
+</ul>
+<p><b>1부. Spark와 만나기</b></p>
+<ul>
+<li><a href="#intro">1장. Spark란 무엇인가</a></li>
+<li><a href="#arch">2장. Spark의 실행 구조: 드라이버, 익스큐터, 잡과 스테이지</a></li>
+</ul>
+<p><b>2부. RDD로 원리 이해하기</b></p>
+<ul>
+<li><a href="#rdd">3장. RDD와 변환·액션</a></li>
+<li><a href="#lazy">4장. 지연 평가와 DAG</a></li>
+<li><a href="#pair">5장. 키-값 RDD와 셔플</a></li>
+</ul>
+<p><b>3부. DataFrame 기초</b></p>
+<ul>
+<li><a href="#df">6장. DataFrame과 스키마</a></li>
+<li><a href="#cols">7장. 열 다루기: select, withColumn, filter</a></li>
+<li><a href="#agg">8장. 집계와 그룹</a></li>
+<li><a href="#join">9장. 조인</a></li>
+<li><a href="#io">10장. 데이터 읽고 쓰기: CSV, JSON, Parquet</a></li>
+</ul>
+<p><b>4부. Spark SQL과 함수</b></p>
+<ul>
+<li><a href="#sql">11장. Spark SQL과 임시 뷰</a></li>
+<li><a href="#window">12장. 윈도 함수</a></li>
+<li><a href="#funcs">13장. 내장 함수: 문자열, 날짜, null, 배열과 구조체</a></li>
+<li><a href="#udf">14장. UDF와 pandas UDF</a></li>
+</ul>
+<p><b>5부. 성능 이해하기</b></p>
+<ul>
+<li><a href="#partition">15장. 파티션과 셔플</a></li>
+<li><a href="#cache">16장. 캐시와 영속화</a></li>
+<li><a href="#plan">17장. 실행 계획 읽기: Catalyst와 AQE</a></li>
+<li><a href="#skew">18장. 조인 전략과 데이터 쏠림</a></li>
+</ul>
+<p><b>6부. 스트리밍과 머신러닝</b></p>
+<ul>
+<li><a href="#stream">19장. 구조적 스트리밍</a></li>
+<li><a href="#ml">20장. MLlib 기초: 파이프라인과 모델</a></li>
+</ul>
+<p><b>7부. 실습 프로젝트 · 기초</b></p>
+<ul>
+<li><a href="#weblog">21장. 프로젝트 1: 웹 로그 분석</a></li>
+<li><a href="#sales">22장. 프로젝트 2: 매출 리포트</a></li>
+<li><a href="#movies">23장. 프로젝트 3: 영화 평점 분석</a></li>
+</ul>
+<p><b>8부. 실습 프로젝트 · 중급</b></p>
+<ul>
+<li><a href="#etl">24장. 프로젝트 4: 배치 ETL 파이프라인</a></li>
+<li><a href="#session">25장. 프로젝트 5: 사용자 세션과 퍼널 분석</a></li>
+<li><a href="#quality">26장. 프로젝트 6: 데이터 품질 검사기</a></li>
+</ul>
+<p><b>9부. 실습 프로젝트 · 상급</b></p>
+<ul>
+<li><a href="#realtime">27장. 프로젝트 7: 실시간 주문 집계</a></li>
+<li><a href="#recsys">28장. 프로젝트 8: ALS 영화 추천 시스템</a></li>
+<li><a href="#textclf">29장. 프로젝트 9: 리뷰 감성 분류</a></li>
+<li><a href="#tuning">30장. 프로젝트 10: 느린 잡 튜닝하기</a></li>
+</ul>
+<p><b>10부. 실습 프로젝트 · 파이프라인 구축</b></p>
+<ul>
+<li><a href="#pipestruct">31장. 파이프라인 1: 프로젝트 구조, 설정, 실행 진입점</a></li>
+<li><a href="#pipetest">32장. 파이프라인 2: 변환 테스트와 품질 게이트</a></li>
+<li><a href="#piperun">33장. 파이프라인 3: 증분 처리, 백필, 오케스트레이션</a></li>
+</ul>
+<p><b>부록</b></p>
+<ul>
+<li><a href="#glossary">부록 A. 용어집</a></li>
+<li><a href="#cheatsheet">부록 B. 문법 요약표</a></li>
+<li><a href="#refs">부록 C. 참고 자료</a></li>
+</ul>
 
 <h3>읽는 순서</h3>
 <p>장은 앞의 개념을 바탕으로 다음 개념을 쌓도록 배열했습니다. 처음이라면 순서대로 읽기를 권합니다.</p>
